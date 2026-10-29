@@ -20,7 +20,7 @@
 
 | Alan | Değer |
 | :--- | :--- |
-| **Canlı Web Uygulaması (Vercel)** | [https://marketing-academy.vercel.app](https://marketing-academy.vercel.app) |
+| **Canlı Web Uygulaması (Vercel)** | [https://11marketing-academy.vercel.app](https://11marketing-academy.vercel.app) |
 | **Özel GitHub Deposu** | [https://github.com/umutocguder/marketing-academy](https://github.com/umutocguder/marketing-academy) |
 | **Firebase Telemetri Projesi** | `hopem-software-cloud` (`appId: marketing-academy`) |
 | **Yerel Çalışma Dizini** | `/Users/umut/mycodespaces/marketing-academy` |

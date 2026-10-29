@@ -3,7 +3,7 @@
 ## Overview
 - **Project Name:** Marketing & Growth Engineering Academy (`marketing-academy`)
 - **Location:** `/Users/umut/mycodespaces/marketing-academy`
-- **Live URL:** `https://marketing-academy.vercel.app`
+- **Live URL:** `https://11marketing-academy.vercel.app`
 - **GitHub Repository:** `https://github.com/umutocguder/marketing-academy` (Private)
 - **Purpose:** Interactive self-study platform, AARRR funnel & unit economics simulator (CAC, LTV, ROAS, Payback Period, K-Factor), copywriting grader, and hands-on marketing homework lab built for software engineers.
 
