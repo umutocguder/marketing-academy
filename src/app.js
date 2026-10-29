@@ -11,7 +11,8 @@ import {
   getCurriculumModules,
   getHomeworkChallenges,
   getQuizQuestions,
-  evaluateQuizSubmission
+  evaluateQuizSubmission,
+  getMonetizationPlaybook
 } from './lib/marketingEngine.js';
 import { logTelemetryEvent } from './telemetry/firebaseLogger.js';
 
@@ -139,6 +140,51 @@ function renderCurriculum() {
       renderCurriculum();
     });
   });
+}
+
+function renderMonetizationPlaybook() {
+  const container = document.getElementById('monetization-cards-container');
+  if (!container) return;
+
+  const playbook = getMonetizationPlaybook();
+
+  container.innerHTML = playbook
+    .map(
+      (item) => `
+    <article class="module-card">
+      <div class="module-card-top">
+        <span class="badge badge-step">${escapeHtml(item.title)}</span>
+        <span class="badge badge-difficulty">${escapeHtml(item.subtitle)}</span>
+      </div>
+      <p style="font-size:0.92rem; color:var(--text);">${escapeHtml(item.description)}</p>
+
+      <div class="mental-model-box" style="border-left-color: var(--teal);">
+        <strong>🎯 Hedef Projelerin:</strong>
+        <ul style="margin-top:0.4rem; padding-left:1.2rem; font-size:0.85rem; color:var(--text);">
+          ${item.targetProjects.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="action-box">
+        <strong>📋 Adım Adım Satış Eylem Planı:</strong>
+        <ol style="margin-top:0.4rem; padding-left:1.2rem; font-size:0.86rem; color:var(--text); display:flex; flex-direction:column; gap:0.4rem;">
+          ${item.stepByStep.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+        </ol>
+      </div>
+
+      <div class="example-box">
+        <strong>💬 Hazır Mesaj Şablonu (${escapeHtml(item.sampleTemplate.channel)}):</strong>
+        <div style="margin-top:0.35rem; font-size:0.82rem; color:var(--teal); font-weight:600;">
+          ${escapeHtml(item.sampleTemplate.subject)}
+        </div>
+        <p style="margin-top:0.35rem; font-size:0.85rem; background:rgba(0,0,0,0.25); padding:0.6rem; border-radius:6px; line-height:1.5;">
+          ${escapeHtml(item.sampleTemplate.body)}
+        </p>
+      </div>
+    </article>
+  `
+    )
+    .join('');
 }
 
 function initFunnelSimulator() {
@@ -461,6 +507,7 @@ function initQuiz() {
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
   renderCurriculum();
+  renderMonetizationPlaybook();
   initFunnelSimulator();
   initCopywritingWorkshop();
   renderHomework();

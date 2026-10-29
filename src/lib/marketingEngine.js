@@ -467,3 +467,85 @@ export function evaluateQuizSubmission(userAnswers = {}) {
     results
   };
 }
+
+/**
+ * Returns project monetization models, pricing matrix, and practical outreach templates.
+ */
+export function getMonetizationPlaybook() {
+  return [
+    {
+      id: 'basket-b2b',
+      title: '1. Sepet: B2B Hazır Sistem Satışı (En Hızlı Nakit)',
+      subtitle: 'Kurulum (10.000₺ – 50.000₺) + Düzenli Aylık Bakım (1.500₺ – 4.000₺ / ay)',
+      targetProjects: [
+        'gym-turnike-sistemi (FitPass / Spor Salonu Turnike & Üye Takip)',
+        'temavip (Kurs & Özel Öğretim Merkezi Yönetimi)',
+        'eleman-takip (Saha & Şantiye Personel Puantaj Takip)',
+        'avukat-ajandasi & simay-hukuk (Hukuk Büroları & Dava Takip)',
+        'sigorta-takip (Poliçe & Müşteri Yenileme CRM)',
+        'dijital-taki-davetiye (Düğün & Takı LCV Platformu)',
+        'boutique-platform (Butik & Özel E-Ticaret)'
+      ],
+      description: 'Bu projeler Google reklamıyla kendi kendine kredi kartından çekilerek satılmaz. Doğrudan işletme sahibine veya müdürüne "anahtar teslim kurulu çalışan sistem" olarak satılır.',
+      stepByStep: [
+        '1. Canlı Çalışan Demosuyla Git: "Size sistem yazayım" deme; elindeki canlı linki (ydyspor.com, temavip.vercel.app vb.) tabletten açıp "Sektörünüz için çalışan hazır sistem bu, 48 saatte kendi logonuz ve alan adınızla teslim ediyorum" de.',
+        '2. Fiyatlama Kurgusu: Tek seferlik satış yerine "Kurulum + Aylık Bakım (MRR)" modeli yap. Örn: 12.000₺ kurulum + aylık 1.500₺ sunucu/destek. 15 salon bağlasan ayda 22.500₺ pasif gelir olur.',
+        '3. 45 Saniyelik Loom / Ekran Videosu: Bölgedeki işletmelerin sahibine veya Instagram/WhatsApp numarasına 45 saniyede turnike veya üye kaydının nasıl çalıştığını gösteren video gönder.'
+      ],
+      sampleTemplate: {
+        channel: 'WhatsApp / Instagram DM / E-posta',
+        subject: 'Spor Salonunuz İçin Donanımsız & QR Turnike / Üye Takip Sistemi',
+        body: 'Merhaba [Yetkili İsmi], salonunuzdaki üye giriş çıkışları ve geciken aidat takipleri için geliştirdiğim hazır bulut sistemini incelemenizi istedim. Sıfır pahalı donanım maliyetiyle doğrudan cep telefonundan QR/Turnike okuma yapıyor. Canlı demoyu buradan 40 saniyede inceleyebilirsiniz: [Link]. İzniniz olursa bu hafta 10 dakikalık bir demo sunmak ve salonunuzda 14 gün ücretsiz denetmek isterim.'
+      }
+    },
+    {
+      id: 'basket-b2c',
+      title: '2. Sepet: B2C & Micro-SaaS ($9 – $29 / Ay Otomatik Abonelik)',
+      subtitle: 'Product-Led Growth (Ücretsiz Önizleme + Satın Alma Duvarı)',
+      targetProjects: [
+        'cv-tailor (İlana Özel 60 Saniyede ATS CV Üretici)',
+        'jobapplybot & linkedin-easy-apply (Otonom İş Başvuru Botları)',
+        'interview-app (Teknik & İK Mülakat Simülatörü)',
+        'finans-asistani (Kişisel Finans & Bütçe Analitiği)',
+        'social-studio (Sosyal Medya & İçerik Üretim Stüdyosu)',
+        'friendzone (Sosyal Oyun & Tanışma Kartları Destesi)',
+        'mathrise (LGS/YKS Matematik Eğitim Platformu)'
+      ],
+      description: 'Burada birebir satış yapılmaz; ürünün içindeki değer kancası (Freemium) ve ödeme duvarı (Paywall) ile kullanıcı kendi kartıyla satın alır.',
+      stepByStep: [
+        '1. Ücretsiz "Aha! Anı" (Lead Magnet): cv-tailor örneğinde ilanı ve CV\'yi yapıştıran adaya ücretsiz "%42 ATS Uyumu — Eksik 6 Kelime Var" analizini ver. "Tek tıkla %95 uyumlu PDF\'i indir" adımında 149₺ / $9 iste.',
+        '2. Ödeme Altyapısını Bağla: LemonSqueezy veya Paddle (global vergi/faturayı çözer) ya da Türkiye için PayTR/Iyzico checkout linki koymadan satış gerçekleşmez.',
+        '3. Kısa Video (Reels / TikTok / LinkedIn): "İş başvurusu yaparken saatlerimi kaybediyordum, ilana göre otomatik CV üreten motor yazdım" temalı 30 saniyelik gerçek ekran videosu paylaş.'
+      ],
+      sampleTemplate: {
+        channel: 'LinkedIn Gönderisi & TikTok / Reels Kurgusu',
+        subject: 'ATS Uyumlu CV Hazırlama Çilesi Bitti',
+        body: 'Yüzlerce iş başvurusunda CV\'nizin elenmesinin sebebi insan kaynakları değil, ATS robotlarıdır. Her ilanın anahtar kelimeleri farklı. Bunu çözmek için ilanı analiz edip eksik yetkinlikleri tamamlayan cv-tailor motorunu geliştirdim. İlk analizi ücretsiz deneyip CV puanınızı görebilirsiniz: [Link]'
+      }
+    },
+    {
+      id: 'basket-oss',
+      title: '3. Sepet: Açık Kaynak, Vitrin & Otorite Kaldıracı',
+      subtitle: 'GitHub Yıldızı, Global Danışmanlık & Ücretli Ürünlere Ücretsiz Trafik',
+      targetProjects: [
+        'openclaw (AI Gateway & Multi-Channel Bot Hub)',
+        'cross-agent-memory (Ortak Ajan Bellek Çerçevesi)',
+        'cloud-logger (Merkezi Bulut & Telemetri Logger)',
+        'mac-auto-topgrade & mac-anti-sleep (Mac Sistem Otomasyonları)',
+        'task-agent & google-photos-backup'
+      ],
+      description: 'Bu projeleri doğrudan parayla satmaya çalışmak verimsizdir. Bunlar 11Hopem markasının ve yazılım mühendisliği uzmanlığının küresel vitrinidir.',
+      stepByStep: [
+        '1. Hacker News (Show HN) ve Reddit (r/LocalLLaMA, r/macapps) Paylaşımları: Teknik problemi nasıl çözdüğünü mimari şemayla paylaş.',
+        '2. Ücretsiz Trafik Kancası: Açık kaynak projenin README ve arayüzünün altına 2. sepetteki ücretli Micro-SaaS ürünlerinin ve 11Hopem portföyünün linkini yerleştir.',
+        '3. Global İş ve Danışmanlık: GitHub profilinde yüksek yıldızlı projeler bulunması saatlik $50-$120 arası uzaktan (remote) danışmanlık kapılarını açar.'
+      ],
+      sampleTemplate: {
+        channel: 'Reddit & Hacker News Başlığı',
+        subject: 'Show HN: OpenClaw — Zero-Dependency AI Multi-Channel Hub',
+        body: 'I built OpenClaw because existing multi-agent bridges were bloated. It handles routing and cross-agent memory with zero external dependencies. Here is the architecture and live repo: [GitHub Link]. Feedback appreciated!'
+      }
+    }
+  ];
+}
+

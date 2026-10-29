@@ -13,7 +13,8 @@ import {
   getCurriculumModules,
   getHomeworkChallenges,
   getQuizQuestions,
-  evaluateQuizSubmission
+  evaluateQuizSubmission,
+  getMonetizationPlaybook
 } from '../src/lib/marketingEngine.js';
 import { logTelemetryEvent } from '../src/telemetry/firebaseLogger.js';
 
@@ -133,4 +134,16 @@ test('logTelemetryEvent returns structured payload without throwing in Node runt
   const record = await logTelemetryEvent('telemetry_logs', 'unit_test_ping', { ok: true });
   assert.equal(record.appId, 'marketing-academy');
   assert.equal(record.eventName, 'unit_test_ping');
+});
+
+test('getMonetizationPlaybook returns all 3 actionable monetization baskets with templates', () => {
+  const playbook = getMonetizationPlaybook();
+  assert.equal(playbook.length, 3);
+  for (const item of playbook) {
+    assert.ok(item.id);
+    assert.ok(item.title);
+    assert.ok(item.targetProjects.length >= 4);
+    assert.ok(item.stepByStep.length >= 3);
+    assert.ok(item.sampleTemplate.body.length > 20);
+  }
 });
