@@ -1,0 +1,687 @@
+<!-- Created by 11Hopem -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing & Growth Engineering Academy — İnteraktif Ödev & Simülatör</title>
+  <meta name="description" content="Yazılımcılar için Pazarlama, AARRR Huni Ekonomisi (CAC, LTV, ROAS), Copywriting ve Büyüme Mühendisliği İnteraktif Eğitim ve Ödev Platformu." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --bg-card: #101829;
+      --bg-elevated: #17223b;
+      --border: #243456;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #f97316;
+      --accent-hover: #fb923c;
+      --teal: #14b8a6;
+      --indigo: #6366f1;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      width: 100%;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 13, 26, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35);
+    }
+
+    main {
+      flex: 1;
+      padding: 2rem 0 3.5rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(20, 184, 166, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      max-width: 720px;
+    }
+
+    .progress-widget {
+      min-width: 240px;
+      background: var(--bg-card);
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--teal));
+      transition: width 0.3s ease;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .module-card, .homework-card, .sim-panel, .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .module-card.module-done, .homework-card.hw-complete {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .module-card-top, .hw-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-step {
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+    }
+
+    .badge-difficulty {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+    }
+
+    .btn-complete, .btn-secondary, .btn-primary {
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .btn-complete.done {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--green);
+      color: #6ee7b7;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.25rem;
+    }
+
+    .mental-model-box {
+      background: rgba(99, 102, 241, 0.12);
+      border-left: 3px solid var(--indigo);
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+
+    .module-summary {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .formula-box {
+      background: #060913;
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: #5eead4;
+    }
+
+    .example-box, .action-box, .sample-solution-box {
+      font-size: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+    }
+
+    .action-box {
+      border-left: 3px solid var(--accent);
+    }
+
+    .sample-solution-box {
+      border-left: 3px solid var(--green);
+      color: #d1fae5;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .metric-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.85rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .metric-box .label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .metric-box .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .diagnosis-banner {
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    .status-excellent {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--green);
+      color: #a7f3d0;
+    }
+
+    .status-warning {
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid var(--accent);
+      color: #fed7aa;
+    }
+
+    .status-critical {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--red);
+      color: #fecaca;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: #070b16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .check-row, .quiz-opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      cursor: pointer;
+      margin-bottom: 0.4rem;
+    }
+
+    .hw-notes-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .hw-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .quiz-explanation {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .exp-ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid var(--green);
+    }
+
+    .exp-err {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid var(--red);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="/logo.svg" alt="Marketing Academy Logo" />
+        <div>
+          <h1>Marketing &amp; Growth Engineering Academy</h1>
+          <p>Yazılımcı Gözüyle Pazarlama, Huni Matematiği (CAC/LTV) &amp; Uygulamalı Ödev Laboratuvarı</p>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Ana Bölümler">
+        <button class="tab-btn active" data-tab-target="curriculum">📚 1. Akademi (8 Modül)</button>
+        <button class="tab-btn" data-tab-target="simulator">🧮 2. AARRR &amp; LTV/CAC Simülatörü</button>
+        <button class="tab-btn" data-tab-target="copywriting">✍️ 3. Copywriting Atölyesi</button>
+        <button class="tab-btn" data-tab-target="homework">📝 4. Kendime Ödevler (4 Görev)</button>
+        <button class="tab-btn" data-tab-target="quiz">🏆 5. Uzmanlık Sınavı</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CURRICULUM -->
+    <section data-tab-panel="curriculum">
+      <div class="hero-banner">
+        <div>
+          <h2>Pazarlama Bir "Sihir" Değil, Ölçülebilir Bir Mühendislik Sistemidir</h2>
+          <p>
+            Bir ürünü kodlamak denklemin %50'sidir; diğer %50'si doğru kişiye (ICP), doğru kancayla (Copywriting) ulaşmak ve birim ekonomisini (LTV &gt; 3x CAC) kârlı çalıştırmaktır. Aşağıdaki 8 modülü sırayla tamamla.
+          </p>
+        </div>
+        <div class="progress-widget">
+          <div style="font-size: 0.82rem; font-weight: 700;" id="curriculum-progress-label">0 / 8 Modül Tamamlandı (%0)</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="curriculum-progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="curriculum-grid"></div>
+    </section>
+
+    <!-- TAB 2: SIMULATOR -->
+    <section data-tab-panel="simulator" class="hidden">
+      <div class="hero-banner">
+        <div>
+          <h2>AARRR Korsan Hunisi &amp; Birim Ekonomisi (Unit Economics) Simülatörü</h2>
+          <p>
+            Reklam bütçesi, tıklama maliyeti (CPC), dönüşüm oranları ve abonelik iptal oranını (Churn) değiştirerek şirketin batıp batmayacağını veya dar boğazın hangi adımda olduğunu canlı test et.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="sim-panel">
+          <h3>🎛️ Huni &amp; Reklam Parametreleri</h3>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Aylık Reklam Bütçesi (Ad Spend)</span><span id="val-spend">$1500</span></div>
+            <input type="range" id="sim-spend" min="100" max="20000" step="100" value="1500" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Tıklama Başı Maliyet (CPC)</span><span id="val-cpc">$0.75</span></div>
+            <input type="range" id="sim-cpc" min="0.10" max="5.00" step="0.05" value="0.75" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Landing Page Kayıt Oranı (LP CVR)</span><span id="val-lpcvr">%12</span></div>
+            <input type="range" id="sim-lpcvr" min="1" max="40" step="0.5" value="12" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Aktivasyon Oranı (Aha! Anına Ulaşanlar)</span><span id="val-act">%45</span></div>
+            <input type="range" id="sim-act" min="5" max="90" step="1" value="45" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Ücretli Aboneliğe Geçiş Oranı (Paid CVR)</span><span id="val-paid">%8</span></div>
+            <input type="range" id="sim-paid" min="0.5" max="30" step="0.5" value="8" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Aylık Paket Fiyatı (ARPU)</span><span id="val-arpu">$29</span></div>
+            <input type="range" id="sim-arpu" min="5" max="250" step="1" value="29" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label"><span>Aylık İptal Oranı (Monthly Churn)</span><span id="val-churn">%5</span></div>
+            <input type="range" id="sim-churn" min="1" max="25" step="0.5" value="5" />
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <h3>📊 Canlı Huni Çıktısı &amp; Finansal Karne</h3>
+          <div class="metrics-grid">
+            <div class="metric-box"><span class="label">1. Ziyaretçi (Traffic)</span><span class="val" id="out-visitors">0</span></div>
+            <div class="metric-box"><span class="label">2. Ücretsiz Kayıt</span><span class="val" id="out-signups">0</span></div>
+            <div class="metric-box"><span class="label">3. Aktif Kullanıcı</span><span class="val" id="out-activated">0</span></div>
+            <div class="metric-box"><span class="label">4. Ödeme Yapan Müşteri</span><span class="val" id="out-customers">0</span></div>
+          </div>
+
+          <h4 style="margin-top: 0.5rem;">💰 Birim Ekonomisi (Unit Economics)</h4>
+          <div class="metrics-grid">
+            <div class="metric-box"><span class="label">CAC (Müşteri Maliyeti)</span><span class="val" id="out-cac">$0</span></div>
+            <div class="metric-box"><span class="label">LTV (Yaşam Boyu Değer)</span><span class="val" id="out-ltv">$0</span></div>
+            <div class="metric-box"><span class="label">LTV : CAC Oranı (Hedef &ge;3x)</span><span class="val" id="out-ratio">0x</span></div>
+            <div class="metric-box"><span class="label">CAC Geri Dönüş (Payback)</span><span class="val" id="out-payback">0 Ay</span></div>
+            <div class="metric-box"><span class="label">İlk Ay Yeni MRR</span><span class="val" id="out-mrr">$0</span></div>
+            <div class="metric-box"><span class="label">Lifetime ROAS</span><span class="val" id="out-ltvroas">0x</span></div>
+          </div>
+
+          <div id="sim-diagnosis" class="diagnosis-banner status-excellent"></div>
+        </div>
+      </div>
+
+      <!-- VIRAL LOOP CALCULATOR -->
+      <div class="sim-panel" style="margin-top: 1.5rem;">
+        <h3>🚀 Viral Döngü (K-Factor) &amp; Kulaktan Kulağa Büyüme Hesaplayıcı</h3>
+        <div class="grid-2">
+          <div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Başlangıç Kullanıcı Sayısı</span><span id="val-v-users">500</span></div>
+              <input type="range" id="viral-users" min="100" max="10000" step="100" value="500" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Kullanıcı Başına Gönderilen Davet</span><span id="val-v-invites">3</span></div>
+              <input type="range" id="viral-invites" min="0" max="10" step="0.5" value="3" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Davet Kabul Oranı (%)</span><span id="val-v-conv">%25</span></div>
+              <input type="range" id="viral-conv" min="1" max="60" step="1" value="25" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span>Viral Döngü Sayısı (Cycle)</span><span id="val-v-cycles">5 Döngü</span></div>
+              <input type="range" id="viral-cycles" min="1" max="10" step="1" value="5" />
+            </div>
+          </div>
+          <div class="metrics-grid" style="align-content: center;">
+            <div class="metric-box"><span class="label">K-Factor (Katsayı)</span><span class="val" id="out-kfactor">0.75</span></div>
+            <div class="metric-box"><span class="label">Organik Gelen Yeni Kişi</span><span class="val" id="out-vorganic">+0</span></div>
+            <div class="metric-box"><span class="label">Toplam Ulaşılan Kullanıcı</span><span class="val" id="out-vtotal">0</span></div>
+            <div class="metric-box"><span class="label">Viral Durum</span><span class="val" style="font-size:0.9rem;" id="out-vstatus">-</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COPYWRITING WORKSHOP -->
+    <section data-tab-panel="copywriting" class="hidden">
+      <div class="hero-banner">
+        <div>
+          <h2>Copywriting &amp; Landing Page Hero Puanlayıcı</h2>
+          <p>
+            Ziyaretçi sitene girdiğinde ilk 5 saniyede "Bu ne işe yarıyor ve bana ne kazandırır?" sorusuna net cevap alamazsa çıkar. Kendi başlığını yaz veya hazır şablonları test et.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn-secondary" data-copy-preset="weak">❌ Kötü Örnek Yükle</button>
+          <button class="btn-secondary" data-copy-preset="saas">✅ Güçlü SaaS Örneği</button>
+          <button class="btn-secondary" data-copy-preset="mobile">📱 Güçlü Mobil App Örneği</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="sim-panel">
+          <h3>✍️ Landing Page Metinlerini Gir</h3>
+          <div class="form-group">
+            <label for="copy-headline">Ana Başlık (H1 — Somut Sonuç + Süre/Rakam)</label>
+            <input type="text" id="copy-headline" value="Günde 2 Saat Harcadığınız İş Başvurularını 3 Dakikada Otomatikleştirin" />
+          </div>
+          <div class="form-group">
+            <label for="copy-sub">Alt Başlık (Subheadline — Nasıl Çalışır + Risk İtirazı Kırma)</label>
+            <textarea id="copy-sub" rows="3">İş ilanındaki anahtar kelimeleri analiz edip ATS uyumlu CV üreten açık kaynaklı büyüme motoru. Kredi kartı gerekmez.</textarea>
+          </div>
+          <div class="form-group">
+            <label for="copy-proof">Sosyal Kanıt (Social Proof — Rakam + Kullanıcı Grubu)</label>
+            <input type="text" id="copy-proof" value="4.200+ yazılım mühendisi tarafından kullanılıyor (4.9/5 puan)" />
+          </div>
+          <div class="form-group">
+            <label for="copy-cta">Buton Metni (CTA — Eylem + Değer)</label>
+            <input type="text" id="copy-cta" value="Ücretsiz Dene — 60 Saniyede CV Üret" />
+          </div>
+        </div>
+
+        <div class="sim-panel">
+          <h3>🎯 Copywriting Analiz Karnesi</h3>
+          <div class="metrics-grid">
+            <div class="metric-box"><span class="label">Toplam Puan</span><span class="val" id="copy-score">0 / 100</span></div>
+            <div class="metric-box"><span class="label">Değerlendirme</span><span class="val" id="copy-grade">-</span></div>
+          </div>
+          <div class="metrics-grid">
+            <div class="metric-box"><span class="label">Netlik (Clarity)</span><span class="val" id="copy-b-clarity">0/30</span></div>
+            <div class="metric-box"><span class="label">Somutluk (Specificity)</span><span class="val" id="copy-b-spec">0/25</span></div>
+            <div class="metric-box"><span class="label">Sosyal Kanıt</span><span class="val" id="copy-b-urg">0/20</span></div>
+            <div class="metric-box"><span class="label">CTA Gücü</span><span class="val" id="copy-b-cta">0/25</span></div>
+          </div>
+          <div class="action-box">
+            <strong>💡 İyileştirme Önerileri:</strong>
+            <ul id="copy-feedback-list" style="margin-top:0.4rem; padding-left:1.2rem;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HOMEWORK CHALLENGES -->
+    <section data-tab-panel="homework" class="hidden">
+      <div class="hero-banner">
+        <div>
+          <h2>📝 Kendime Ödevler: 4 Gerçek Dünya Vaka Çalışması</h2>
+          <p>
+            Pazarlamayı gerçekten öğrenmenin tek yolu kendi projelerin (`CV Tailor`, `Eleman Takip` vb.) üzerinde hesap yapmak ve metin yazmaktır. Çözümlerin tarayıcında otomatik kaydedilir.
+          </p>
+        </div>
+      </div>
+      <div class="grid-2" id="homework-container"></div>
+    </section>
+
+    <!-- TAB 5: QUIZ -->
+    <section data-tab-panel="quiz" class="hidden">
+      <div class="hero-banner">
+        <div>
+          <h2>🏆 Pazarlama &amp; Growth Mühendisliği Uzmanlık Sınavı</h2>
+          <p>Öğrendiğin AARRR, LTV:CAC, PAS Copywriting, ASO ve K-Factor kavramlarını 6 soruluk vaka sınavıyla test et.</p>
+        </div>
+      </div>
+      <div class="grid-2" id="quiz-questions-container"></div>
+      <div style="margin-top: 1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button class="btn-primary" id="quiz-submit-btn">Cevapları Kontrol Et ve Puanla</button>
+      </div>
+      <div id="quiz-result-box" class="diagnosis-banner status-excellent hidden" style="margin-top:1.25rem;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Marketing &amp; Growth Engineering Academy · Created by
+        <a href="https://11hopem.com" target="_blank" rel="noopener noreferrer">11Hopem</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

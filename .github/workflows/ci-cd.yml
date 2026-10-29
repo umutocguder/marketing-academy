@@ -1,0 +1,32 @@
+# Created by 11Hopem
+# Copyright (c) 2026 11Hopem. All rights reserved.
+# Licensed under 11Hopem Proprietary License.
+
+name: Marketing Academy CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Build & SHA-256 Backup Verification
+        run: npm run build
+
+      - name: Run Static Analysis & Brand Header Verification
+        run: npm run lint
+
+      - name: Run Automated Unit Tests
+        run: npm test

@@ -1,0 +1,29 @@
+<!-- Created by 11Hopem -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#311042" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="50%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="26" fill="url(#bgGrad)" stroke="url(#accentGrad)" stroke-width="3" />
+  <!-- Growth Bars -->
+  <rect x="26" y="70" width="12" height="22" rx="4" fill="url(#barGrad)" opacity="0.7" />
+  <rect x="46" y="56" width="12" height="36" rx="4" fill="url(#barGrad)" opacity="0.85" />
+  <rect x="66" y="40" width="12" height="52" rx="4" fill="url(#barGrad)" />
+  <rect x="86" y="26" width="12" height="66" rx="4" fill="url(#accentGrad)" />
+  <!-- Upward Trajectory Curve & Node -->
+  <path d="M24 64 Q 52 50 92 22" stroke="url(#accentGrad)" stroke-width="4" stroke-linecap="round" fill="none" />
+  <circle cx="92" cy="22" r="6" fill="#f59e0b" />
+  <path d="M82 20 L93 21 L91 32" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+</svg>
