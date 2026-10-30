@@ -7,3 +7,6 @@ dist/
 coverage/
 *.log
 .vercel
+
+# graphify generated knowledge graph
+graphify-out/
