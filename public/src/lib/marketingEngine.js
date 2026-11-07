@@ -488,7 +488,7 @@ export function getMonetizationPlaybook() {
       ],
       description: 'Bu projeler Google reklamıyla kendi kendine kredi kartından çekilerek satılmaz. Doğrudan işletme sahibine veya müdürüne "anahtar teslim kurulu çalışan sistem" olarak satılır.',
       stepByStep: [
-        '1. Canlı Çalışan Demosuyla Git: "Size sistem yazayım" deme; elindeki canlı linki (ydyspor.com, temavip.vercel.app vb.) tabletten açıp "Sektörünüz için çalışan hazır sistem bu, 48 saatte kendi logonuz ve alan adınızla teslim ediyorum" de.',
+        '1. Canlı Çalışan Demosuyla Git: "Size sistem yazayım" deme; elindeki canlı linki (ydyspor.com, temavip.11hopem.com vb.) tabletten açıp "Sektörünüz için çalışan hazır sistem bu, 48 saatte kendi logonuz ve alan adınızla teslim ediyorum" de.',
         '2. Fiyatlama Kurgusu: Tek seferlik satış yerine "Kurulum + Aylık Bakım (MRR)" modeli yap. Örn: 12.000₺ kurulum + aylık 1.500₺ sunucu/destek. 15 salon bağlasan ayda 22.500₺ pasif gelir olur.',
         '3. 45 Saniyelik Loom / Ekran Videosu: Bölgedeki işletmelerin sahibine veya Instagram/WhatsApp numarasına 45 saniyede turnike veya üye kaydının nasıl çalıştığını gösteren video gönder.'
       ],
