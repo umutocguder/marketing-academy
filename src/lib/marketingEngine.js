@@ -481,7 +481,7 @@ export function getMonetizationPlaybook() {
         'gym-turnike-sistemi (FitPass / Spor Salonu Turnike & Üye Takip)',
         'temavip (Kurs & Özel Öğretim Merkezi Yönetimi)',
         'eleman-takip (Saha & Şantiye Personel Puantaj Takip)',
-        'avukat-ajandasi & simay-hukuk (Hukuk Büroları & Dava Takip)',
+        'avukat-ajandasi (Hukuk Büroları & Dava Takip)',
         'sigorta-takip (Poliçe & Müşteri Yenileme CRM)',
         'dijital-taki-davetiye (Düğün & Takı LCV Platformu)',
         'boutique-platform (Butik & Özel E-Ticaret)'
