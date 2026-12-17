@@ -1,0 +1,16 @@
+# Created by 11Hopem
+# Autonomous Search Engine Crawling Directives
+User-agent: *
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /favicon*.png
+Allow: /favicon.ico
+Allow: /favicon.svg
+Allow: /apple-touch-icon.png
+Allow: /logo.png
+Allow: /logo.svg
+Allow: /og-image.png
+Allow: /assets/
+
+Sitemap: https://marketing.11hopem.com/sitemap.xml

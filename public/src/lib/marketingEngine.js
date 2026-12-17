@@ -508,8 +508,7 @@ export function getMonetizationPlaybook() {
         'interview-app (Teknik & İK Mülakat Simülatörü)',
         'finans-asistani (Kişisel Finans & Bütçe Analitiği)',
         'social-studio (Sosyal Medya & İçerik Üretim Stüdyosu)',
-        'friendzone (Sosyal Oyun & Tanışma Kartları Destesi)',
-        'mathrise (LGS/YKS Matematik Eğitim Platformu)'
+        'friendzone (Sosyal Oyun & Tanışma Kartları Destesi)'
       ],
       description: 'Burada birebir satış yapılmaz; ürünün içindeki değer kancası (Freemium) ve ödeme duvarı (Paywall) ile kullanıcı kendi kartıyla satın alır.',
       stepByStep: [
