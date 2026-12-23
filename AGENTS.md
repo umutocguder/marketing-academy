@@ -21,5 +21,8 @@
 - `npm start`: Serves `public/` locally on port 3000.
 
 ## Mandatory Rules
-- **100% English Code:** All variable names, function names, comments, tests, and commit messages must be 100% English. UI text strings may be in Turkish.
 - **Brand Identity:** Every source file must start with the `Created by 11Hopem` header. Footer links must point to `https://11hopem.com`.
+
+## Shared rules
+Language, tests, signature, branches, commits, publishing and security follow the shared rules: read `/Users/umut/AGENTS.md` first.
+Work on `dev`; `master` is only for shipped versions: `/Users/umut/ai-context/kurallar/git-ve-yayin.md`.
