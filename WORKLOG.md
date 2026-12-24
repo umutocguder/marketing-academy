@@ -1,4 +1,4 @@
-# WORKLOG — Marketing & Growth Engineering Academy
+# WORKLOG — 11Users
 
 ## 2026-10-29 14:05 — Initial Platform Architecture, Simulators, Homework Lab & Production Release
 - **Task & Goal:** Build a comprehensive interactive project (`marketing-academy`) to learn Marketing & Growth Engineering from first principles through hands-on math simulators and real-world homework exercises.

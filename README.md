@@ -1,4 +1,4 @@
-# Marketing & Growth Engineering Academy
+# 11Users
 
 Yazılımcılar için pazarlamayı sayılarla anlatan etkileşimli ders sitesi.
 

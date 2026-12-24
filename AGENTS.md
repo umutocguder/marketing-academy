@@ -1,7 +1,7 @@
-# Marketing & Growth Engineering Academy — Project Rules & Architecture
+# 11Users — Project Rules & Architecture
 
 ## Overview
-- **Project Name:** Marketing & Growth Engineering Academy (`marketing-academy`)
+- **Project Name:** 11Users (`marketing-academy`)
 - **Location:** `/Users/umut/mycodespaces/marketing-academy`
 - **Live URL:** `https://marketing.11hopem.com`
 - **GitHub Repository:** `https://github.com/umutocguder/marketing-academy` (Private)
